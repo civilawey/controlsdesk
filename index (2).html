@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Project controls and planning services by Hussam Saber: Primavera P6 schedule build and update, earned value and cost reporting, delay analysis and EOT support, and project controls dashboards. Remote delivery in Arabic and English.">
+<link rel="canonical" href="https://civilawey.github.io/controlsdesk/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ControlsDesk">
+<meta property="og:title" content="ControlsDesk · Hussam Saber · Project Control Manager">
+<meta property="og:description" content="Primavera P6, EVM and delay analysis for construction and infrastructure teams in Egypt and the Gulf. Remote delivery in Arabic and English.">
+<meta property="og:url" content="https://civilawey.github.io/controlsdesk/">
+<meta property="og:image" content="https://civilawey.github.io/controlsdesk/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ControlsDesk: project controls services by Hussam Saber">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ControlsDesk · Hussam Saber · Project Control Manager">
+<meta name="twitter:image" content="https://civilawey.github.io/controlsdesk/og-image.png">
+<meta name="twitter:description" content="Primavera P6, EVM and delay analysis for construction and infrastructure teams in Egypt and the Gulf. Remote delivery in Arabic and English.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e7c7b'/%3E%3Crect x='5' y='7' width='15' height='4' rx='2' fill='white'/%3E%3Crect x='10' y='14' width='17' height='4' rx='2' fill='%23ffd9a0'/%3E%3Crect x='6' y='21' width='12' height='4' rx='2' fill='%23bfe8e7'/%3E%3C/svg%3E">
+<title>ControlsDesk · Hussam Saber · Project Control Manager</title>
+<style>
+  :root{
+    --bg:#f4f6f8; --surface:#ffffff; --surface2:#eaf0f4; --ink:#16232e; --muted:#526574;
+    --line:#d5dee6; --navy:#12314a; --navy2:#0d2438; --teal:#0e7c7b; --teal-soft:#e0f0ef;
+    --amber:#c07a1a; --amber-soft:#f7ecd9; --btn-ink:#ffffff; --shadow:0 10px 30px rgba(18,49,74,.10);
+    --grid:rgba(18,49,74,.07);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c141b; --surface:#13202b; --surface2:#1a2c3a; --ink:#e8eff4; --muted:#a7b8c4;
+      --line:#2a3f50; --navy:#0a1f31; --navy2:#071826; --teal:#2bb3b1; --teal-soft:#123635;
+      --amber:#e0a24a; --amber-soft:#3a2c14; --shadow:0 10px 30px rgba(0,0,0,.35);
+      --grid:rgba(255,255,255,.05);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,"Noto Sans Arabic",Tahoma,sans-serif;
+    line-height:1.65;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  a{color:var(--teal)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  /* ---------- nav ---------- */
+  header.nav{position:sticky;top:0;z-index:50;background:var(--navy2);color:#fff;box-shadow:0 2px 14px rgba(0,0,0,.18)}
+  .nav-in{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+  .brand{font-weight:800;letter-spacing:.02em;font-size:1.08rem;color:#fff;text-decoration:none;display:flex;align-items:center;gap:10px;min-height:36px}
+  .brand .mark{width:30px;height:30px;border-radius:7px;background:var(--teal);display:grid;place-items:center;flex:none}
+  .brand .mark svg{display:block}
+  nav.links{display:flex;gap:2px;flex-wrap:wrap;margin-inline-start:auto}
+  nav.links a{color:#cfe0ec;text-decoration:none;font-size:.92rem;padding:8px 10px;border-radius:8px;min-height:36px;display:inline-flex;align-items:center}
+  nav.links a:hover,nav.links a:focus-visible{background:rgba(255,255,255,.12);color:#fff}
+  .lang-btn{appearance:none;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;
+    border-radius:999px;padding:7px 16px;font:inherit;font-size:.92rem;font-weight:700;cursor:pointer;min-height:36px}
+  .lang-btn:hover{background:rgba(255,255,255,.14)}
+  /* ---------- hero ---------- */
+  .hero{background:
+      linear-gradient(var(--grid) 1px,transparent 1px),
+      linear-gradient(90deg,var(--grid) 1px,transparent 1px),
+      linear-gradient(160deg,var(--navy) 0%,var(--navy2) 78%);
+    background-size:34px 34px,34px 34px,100% 100%;color:#fff}
+  .hero-in{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center;padding-top:64px;padding-bottom:56px}
+  .hero .role{color:#8fd8d7;font-weight:700;font-size:.98rem;margin:0 0 10px}
+  .hero h1{font-size:clamp(2.1rem,5.2vw,3.4rem);line-height:1.15;margin:0 0 14px;font-weight:800;letter-spacing:-.01em}
+  .hero .promise{font-size:clamp(1.05rem,2.4vw,1.3rem);color:#d7e6f0;margin:0 0 28px;max-width:34em}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;border-radius:10px;
+    padding:12px 22px;min-height:48px;font-size:1rem;border:1px solid transparent;transition:transform .15s ease,background .15s ease}
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--teal);color:#fff}
+  .btn-primary:hover{background:#0a6665}
+  @media (prefers-color-scheme: dark){ .btn-primary{color:#06201f} .btn-primary:hover{background:#45c4c2} }
+  .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+  .btn-ghost:hover{background:rgba(255,255,255,.12)}
+  /* gantt motif */
+  .gantt{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:22px 22px 16px}
+  .gantt h2{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:#9fc3d9;margin:0 0 16px;font-weight:700}
+  html[dir="rtl"] .gantt h2{letter-spacing:0;text-transform:none;font-size:.95rem}
+  .g-row{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center;margin-bottom:13px;font-size:.82rem;color:#cfe0ec}
+  .g-track{position:relative;height:14px;background:rgba(255,255,255,.10);border-radius:4px}
+  .g-bar{position:absolute;top:2px;height:10px;border-radius:3px;background:#3fa9c9}
+  .g-bar.done{background:var(--teal)}
+  .g-bar.crit{background:#e0a24a}
+  .g-bar.plan{background:transparent;border:1.5px dashed rgba(255,255,255,.55);height:10px;top:1px}
+  .g-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.78rem;color:#b9d2e2;margin-top:6px}
+  .g-legend span{display:inline-flex;align-items:center;gap:6px}
+  .sw{width:16px;height:8px;border-radius:2px;display:inline-block}
+  /* ---------- stats ---------- */
+  .stats{background:var(--surface);border-bottom:1px solid var(--line)}
+  .stats-in{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+  .stat{padding:24px 18px;text-align:center;border-inline-start:1px solid var(--line)}
+  .stat:first-child{border-inline-start:none}
+  .stat b{display:block;font-size:1.65rem;color:var(--navy);line-height:1.2}
+  @media (prefers-color-scheme: dark){ .stat b{color:#8fd8d7} }
+  .stat span{color:var(--muted);font-size:.9rem}
+  /* ---------- sections ---------- */
+  section{padding:60px 0}
+  section.alt{background:var(--surface);border-block:1px solid var(--line)}
+  .sec-head{max-width:46em;margin-bottom:34px}
+  .sec-head h2{font-size:clamp(1.55rem,3.4vw,2.05rem);margin:0 0 10px;line-height:1.25}
+  .sec-head p{color:var(--muted);margin:0;font-size:1.02rem}
+  .lead{font-size:1.08rem;max-width:52em}
+  /* what I do */
+  .do-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:30px}
+  .do{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+  section.alt .do{background:var(--bg)}
+  .do h3{margin:0 0 6px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+  .do h3 .dot{width:10px;height:10px;border-radius:3px;background:var(--teal);flex:none}
+  .do p{margin:0;color:var(--muted)}
+  /* services */
+  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+  .svc{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px 24px;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+  .svc .num{font-size:.8rem;font-weight:800;letter-spacing:.12em;color:var(--teal);margin-bottom:8px}
+  .svc h3{margin:0 0 10px;font-size:1.18rem;line-height:1.35}
+  .svc>p{color:var(--muted);margin:0 0 16px}
+  .svc .deliv{margin-top:auto;border-top:1px solid var(--line);padding-top:14px}
+  .svc .deliv h4{margin:0 0 6px;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  html[dir="rtl"] .svc .deliv h4{letter-spacing:0}
+  .svc .deliv p{margin:0 0 12px;font-size:.95rem}
+  .dur{display:inline-flex;align-items:center;gap:7px;background:var(--teal-soft);color:var(--teal);
+    font-weight:700;font-size:.9rem;border-radius:999px;padding:5px 14px}
+  @media (prefers-color-scheme: dark){ .dur{color:#8fd8d7} }
+  .note{margin-top:22px;background:var(--amber-soft);border:1px solid var(--line);border-radius:12px;padding:16px 20px;font-size:.96rem}
+  /* timeline */
+  .tl{position:relative;margin:0;padding:0;list-style:none}
+  .tl::before{content:"";position:absolute;top:6px;bottom:6px;inset-inline-start:118px;width:2px;background:var(--line)}
+  .tl li{position:relative;display:grid;grid-template-columns:104px 1fr;gap:34px;padding:14px 0}
+  .tl .when{font-weight:800;color:var(--navy);text-align:end;font-size:.95rem;padding-top:1px}
+  @media (prefers-color-scheme: dark){ .tl .when{color:#8fd8d7} }
+  .tl li::after{content:"";position:absolute;top:22px;inset-inline-start:112px;width:14px;height:14px;border-radius:50%;
+    background:var(--surface);border:3px solid var(--teal)}
+  section.alt .tl li::after{background:var(--surface)}
+  .tl .what h3{margin:0 0 3px;font-size:1.04rem;line-height:1.4}
+  .tl .what p{margin:0;color:var(--muted);font-size:.96rem}
+  /* proof */
+  .proof-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .proof{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px 24px;box-shadow:var(--shadow)}
+  .proof .big{font-size:2.2rem;font-weight:800;color:var(--navy);line-height:1.1}
+  @media (prefers-color-scheme: dark){ .proof .big{color:#8fd8d7} }
+  .proof h3{margin:4px 0 10px;font-size:1.15rem}
+  .proof p{color:var(--muted);margin:0 0 16px}
+  .tags{display:flex;gap:8px;flex-wrap:wrap}
+  .tag{font-size:.82rem;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--muted);background:var(--surface2)}
+  .mock{margin-top:18px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:14px}
+  .mock .m-row{display:flex;align-items:center;gap:10px;margin-bottom:9px;font-size:.78rem;color:var(--muted)}
+  .mock .m-row:last-child{margin-bottom:0}
+  .mock .m-label{width:86px;flex:none;font-weight:700}
+  .mock .m-track{flex:1;height:10px;background:var(--surface2);border-radius:3px;position:relative}
+  .mock .m-fill{position:absolute;inset-inline-start:0;top:0;height:10px;border-radius:3px;background:var(--teal)}
+  .mock .m-fill.amber{background:var(--amber)}
+  .mock .m-fill.blue{background:#3fa9c9}
+  .cells{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+  .cells i{display:block;height:22px;border-radius:4px;background:var(--surface2);border:1px solid var(--line)}
+  .cells i.on{background:var(--teal-soft);border-color:var(--teal)}
+  .cells i.warn{background:var(--amber-soft);border-color:var(--amber)}
+  /* notes */
+  .notes{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .note-card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;gap:16px;align-items:flex-start}
+  .note-card .n{font-size:1.5rem;font-weight:800;color:var(--teal);line-height:1.1;flex:none}
+  .note-card h3{margin:0;font-size:1.05rem;line-height:1.5;font-weight:700}
+  .note-card details{flex:1;min-width:0}
+  .note-card summary{cursor:pointer;list-style:none}
+  .note-card summary::-webkit-details-marker{display:none}
+  .note-card summary h3::after{content:" +";color:var(--teal);font-weight:800}
+  .note-card details[open] summary h3::after{content:" −"}
+  .note-card details p{color:var(--muted);margin:12px 0 0}
+  .mock figcaption{color:var(--muted);font-size:.78rem;font-weight:700;margin-top:12px}
+  figure.mock{margin-inline:0}
+  /* about */
+  .about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:36px;align-items:start}
+  .factbox{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px}
+  section.alt .factbox{background:var(--bg)}
+  .factbox h3{margin:0 0 14px;font-size:1rem}
+  .factbox dl{margin:0}
+  .factbox dt{font-weight:700;font-size:.86rem;color:var(--muted);margin-top:14px}
+  .factbox dt:first-child{margin-top:0}
+  .factbox dd{margin:2px 0 0}
+  /* contact */
+  .contact{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;border:none}
+  .contact .sec-head p{color:#c4d9e8}
+  .contact-btns{display:flex;flex-direction:column;gap:12px;max-width:560px}
+  .contact-btns .btn{justify-content:flex-start}
+  .contact .based{color:#b9d2e2;margin-top:22px}
+  footer{padding:26px 0 34px;color:var(--muted);font-size:.92rem}
+  .foot-in{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+  /* responsive */
+  @media (max-width:900px){
+    .hero-in{grid-template-columns:1fr;gap:34px;padding-top:46px;padding-bottom:44px}
+    .svc-grid{grid-template-columns:1fr}
+    .proof-grid,.notes,.about-grid{grid-template-columns:1fr}
+    .stats-in{grid-template-columns:1fr 1fr}
+    .stat{border-top:1px solid var(--line)}
+    .stat:nth-child(-n+2){border-top:none}
+    .stat:nth-child(odd){border-inline-start:none}
+  }
+  @media (max-width:620px){
+    section{padding:44px 0}
+    .do-grid{grid-template-columns:1fr}
+    nav.links{order:3;width:100%;margin-inline-start:0}
+    nav.links a{padding:8px 8px;font-size:.9rem}
+    .tl::before{inset-inline-start:7px}
+    .tl li{grid-template-columns:1fr;gap:2px;padding-inline-start:30px}
+    .tl .when{text-align:start}
+    .tl li::after{inset-inline-start:1px;top:20px}
+    .g-row{grid-template-columns:78px 1fr}
+    .cta-row .btn{flex:1;justify-content:center}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#home" aria-label="ControlsDesk">
+      <span class="mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 18 18"><rect x="1" y="2" width="10" height="3" rx="1.5" fill="#fff"/><rect x="5" y="7.5" width="12" height="3" rx="1.5" fill="#ffd9a0"/><rect x="2" y="13" width="8" height="3" rx="1.5" fill="#bfe8e7"/></svg>
+      </span>
+      ControlsDesk
+    </a>
+    <nav class="links" aria-label="Sections">
+      <a href="#services" data-i18n="nav_services">Services</a>
+      <a href="#experience" data-i18n="nav_experience">Experience</a>
+      <a href="#proof" data-i18n="nav_proof">Proof of work</a>
+      <a href="#notes" data-i18n="nav_notes">Notes</a>
+      <a href="#about" data-i18n="nav_about">About</a>
+      <a href="#contact" data-i18n="nav_contact">Contact</a>
+    </nav>
+    <button class="lang-btn" id="langToggle" type="button" aria-label="Switch language">العربية</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero" id="home">
+  <div class="wrap hero-in">
+    <div>
+      <p class="role" data-i18n="hero_role">Project Control Manager | Primavera P6, EVM, Delay Analysis</p>
+      <h1 data-i18n="hero_name">Hussam Saber</h1>
+      <p class="promise" data-i18n="hero_promise">Planning and project controls, in plain language — for construction and infrastructure teams in Egypt and the Gulf.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="mailto:civilawey@gmail.com" data-i18n="hero_email">Email me</a>
+        <a class="btn btn-ghost" href="#services" data-i18n="hero_services">View services</a>
+      </div>
+    </div>
+    <div class="gantt" aria-hidden="true">
+      <h2 data-i18n="gantt_title">Baseline · Progress · Critical path</h2>
+      <div class="g-row"><span data-i18n="g1">Foundations</span><div class="g-track"><span class="g-bar done" style="inset-inline-start:0;width:34%"></span></div></div>
+      <div class="g-row"><span data-i18n="g2">Structure</span><div class="g-track"><span class="g-bar crit" style="inset-inline-start:26%;width:44%"></span></div></div>
+      <div class="g-row"><span data-i18n="g3">MEP works</span><div class="g-track"><span class="g-bar" style="inset-inline-start:52%;width:30%"></span></div></div>
+      <div class="g-row"><span data-i18n="g4">Finishes</span><div class="g-track"><span class="g-bar plan" style="inset-inline-start:70%;width:28%"></span></div></div>
+      <div class="g-legend">
+        <span><i class="sw" style="background:var(--teal)"></i><span data-i18n="lg_done">Actual</span></span>
+        <span><i class="sw" style="background:#e0a24a"></i><span data-i18n="lg_crit">Critical</span></span>
+        <span><i class="sw" style="border:1.5px dashed rgba(255,255,255,.6)"></i><span data-i18n="lg_plan">Planned</span></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="wrap stats-in">
+    <div class="stat"><b data-i18n="st1_v">22+ years</b><span data-i18n="st1_l">of experience since 2004</span></div>
+    <div class="stat"><b data-i18n="st2_v">4 countries</b><span data-i18n="st2_l">Egypt · Libya · Oman · Saudi Arabia</span></div>
+    <div class="stat"><b data-i18n="st3_v">4 sectors</b><span data-i18n="st3_l">Infrastructure · Transport · Utilities · Buildings</span></div>
+    <div class="stat"><b data-i18n="st4_v">AR / EN</b><span data-i18n="st4_l">Reports in Arabic or English</span></div>
+  </div>
+</div>
+
+<!-- INTRO / WHAT I DO -->
+<section>
+  <div class="wrap">
+    <p class="lead" data-i18n="intro">Project Control Manager with more than 22 years of experience since 2004 across infrastructure, transportation, utilities and buildings in Egypt, Libya, Oman and Saudi Arabia. I build and update Primavera P6 schedules, measure progress and cost with Earned Value, analyse delays, and write management reports that answer the question being asked — remotely, to agreed dates, in Arabic or English.</p>
+    <div class="do-grid">
+      <div class="do"><h3><span class="dot"></span><span data-i18n="do1_t">Planning and scheduling</span></h3><p data-i18n="do1">Baselines, progress updates and data-date discipline in Primavera P6.</p></div>
+      <div class="do"><h3><span class="dot"></span><span data-i18n="do2_t">Cost and earned value</span></h3><p data-i18n="do2">Budgets, SPI/CPI, forecast to completion and cash-flow forecasting.</p></div>
+      <div class="do"><h3><span class="dot"></span><span data-i18n="do3_t">Delay analysis</span></h3><p data-i18n="do3">Time-impact thinking, concurrency, and technical support for extension-of-time submissions.</p></div>
+      <div class="do"><h3><span class="dot"></span><span data-i18n="do4_t">Reporting and dashboards</span></h3><p data-i18n="do4">Progress dashboards and monthly reports that show project status in a minute.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="alt" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 data-i18n="svc_h">Services</h2>
+      <p data-i18n="svc_intro">All services are delivered remotely. You send the schedule files and documents; I return the analysis, the updated files and a short walkthrough. Fees are fixed after the scope is agreed — send a brief description and I will reply with scope, deliverables and dates.</p>
+    </div>
+    <div class="svc-grid">
+      <article class="svc">
+        <div class="num">01</div>
+        <h3 data-i18n="s1_t">Primavera P6 schedule build or update</h3>
+        <p data-i18n="s1">A complete baseline, or an update of your existing schedule: data date, progress percentages, critical path, and a planned-versus-actual comparison report.</p>
+        <div class="deliv">
+          <h4 data-i18n="deliv_h">Deliverables</h4>
+          <p data-i18n="s1_d">XER and PDF files, comparison report, a 30-minute walkthrough, and one revision round within the agreed scope.</p>
+          <span class="dur" data-i18n="s1_dur">Typically 5–10 working days</span>
+        </div>
+      </article>
+      <article class="svc">
+        <div class="num">02</div>
+        <h3 data-i18n="s2_t">Delay analysis and EOT support</h3>
+        <p data-i18n="s2">A time analysis of delay events linked to the affected activities, with the technically supported extension period and a submission-ready support draft. The method is agreed before starting, based on the documents available. This is technical support, not a legal opinion, and acceptance remains the contracting party's decision.</p>
+        <div class="deliv">
+          <h4 data-i18n="deliv_h2">Deliverables</h4>
+          <p data-i18n="s2_d">Analysis report, adjusted schedule, EOT draft, and one revision round within the agreed scope. Approved baselines, updates and supporting records are required from the client.</p>
+          <span class="dur" data-i18n="s2_dur">Typically 7–14 working days</span>
+        </div>
+      </article>
+      <article class="svc">
+        <div class="num">03</div>
+        <h3 data-i18n="s3_t">Progress dashboard and controls reporting</h3>
+        <p data-i18n="s3">A dashboard that reads your XER files and shows SPI/CPI, progress and cost indicators and DCMA schedule-health checks, with a weekly report ready for management.</p>
+        <div class="deliv">
+          <h4 data-i18n="deliv_h3">Deliverables</h4>
+          <p data-i18n="s3_d">Excel or Power BI file, report template, handover session, and one revision round within the agreed scope.</p>
+          <span class="dur" data-i18n="s3_dur">Typically 4–7 working days</span>
+        </div>
+      </article>
+    </div>
+    <p class="note" data-i18n="svc_note">Site visits, in-person meetings and large document translation are not included and can be priced separately. Delivery dates are agreed in working days before work starts. Durations above depend on activity count, delay events, indicators and data sources.</p>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 data-i18n="exp_h">Experience</h2>
+      <p data-i18n="exp_intro">More than two decades of planning and project controls — from site engineering to leading controls teams reporting to clients, consultants and senior management.</p>
+    </div>
+    <ol class="tl" id="timeline"></ol>
+  </div>
+</section>
+
+<!-- PROOF -->
+<section class="alt" id="proof">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 data-i18n="proof_h">Proof of work</h2>
+      <p data-i18n="proof_intro">Tools I have built and tested myself. Sample views can be shared on request, with project data removed.</p>
+    </div>
+    <div class="proof-grid">
+      <article class="proof">
+        <div class="big" data-i18n="p1_big">36 tabs</div>
+        <h3 data-i18n="p1_t">Primavera P6 project dashboard</h3>
+        <p data-i18n="p1">A project-controls dashboard that reads XER files and reports schedule health, DCMA checks and SPI/CPI across thirty-six tabs.</p>
+        <div class="tags"><span class="tag">XER</span><span class="tag">DCMA checks</span><span class="tag">SPI / CPI</span><span class="tag" data-i18n="p1_tag">Schedule health</span></div>
+        <figure class="mock">
+          <div class="m-row"><span class="m-label">SPI</span><div class="m-track"><span class="m-fill" style="width:72%"></span></div></div>
+          <div class="m-row"><span class="m-label">CPI</span><div class="m-track"><span class="m-fill blue" style="width:64%"></span></div></div>
+          <div class="m-row"><span class="m-label" data-i18n="p1_m1">Critical path</span><div class="m-track"><span class="m-fill amber" style="width:48%"></span></div></div>
+          <div class="m-row"><span class="m-label" data-i18n="p1_m2">Float health</span><div class="m-track"><span class="m-fill" style="width:81%"></span></div></div>
+          <figcaption data-i18n="illus1">Illustrative mock-up — no project data</figcaption>
+        </figure>
+      </article>
+      <article class="proof">
+        <div class="big" data-i18n="p2_big">36 products</div>
+        <h3 data-i18n="p2_t">Arabic Excel product library</h3>
+        <p data-i18n="p2">A library of 36 standalone Arabic Excel products for project management, construction, risk, cost and reporting — each driven by one central input so every view updates together.</p>
+        <div class="tags"><span class="tag">Excel</span><span class="tag" data-i18n="p2_tag1">Arabic RTL</span><span class="tag" data-i18n="p2_tag2">One central input</span><span class="tag" data-i18n="p2_tag3">Standalone files</span></div>
+        <figure class="mock">
+          <div class="cells">
+            <i class="on"></i><i></i><i></i><i class="on"></i><i></i><i class="warn"></i>
+            <i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i>
+            <i></i><i></i><i class="warn"></i><i class="on"></i><i></i><i class="on"></i>
+          </div>
+          <figcaption data-i18n="illus2">Illustrative mock-up — no project data</figcaption>
+        </figure>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- NOTES -->
+<section id="notes">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 data-i18n="notes_h">Notes</h2>
+      <p data-i18n="notes_intro">Short, practical notes on schedules, cost and delay — the parts that change a decision on a project, rather than the parts that only fill a report.</p>
+    </div>
+    <div class="notes">
+      <div class="note-card"><span class="n">1</span><details><summary><h3 data-i18n="n1">A Primavera P6 schedule without sound relationship logic is just a coloured drawing.</h3></summary><p data-i18n="n1a">Dates alone do not make a schedule. If activities are held in place by constraints or start-to-start links instead of real finish-to-start logic, the critical path stops answering the only question that matters: what drives the finish date?</p><p data-i18n="n1b">Before trusting any update, I check for open ends, excessive lags, hard constraints and out-of-sequence progress. Fix the logic first; only then do float, slippage and recovery options mean anything.</p></details></div>
+      <div class="note-card"><span class="n">2</span><details><summary><h3 data-i18n="n2">Four questions to ask before writing a claim.</h3></summary><p data-i18n="n2a">What exactly happened, and when? Which contract clause and notice requirement apply? Did the event delay the critical path, or only consume float? And what contemporaneous records prove it?</p><p data-i18n="n2b">If any answer is missing, the claim is not ready to write. Gathering records, checking concurrency and showing mitigation effort first produces a shorter, stronger submission than pages of narrative.</p></details></div>
+      <div class="note-card"><span class="n">3</span><details><summary><h3 data-i18n="n3">When reported progress does not match the site: measuring progress on critical activities first.</h3></summary><p data-i18n="n3a">A healthy overall percentage can hide a stalled critical path. Easy, non-critical work inflates the average while the activities that control completion stand still.</p><p data-i18n="n3b">So I measure critical and near-critical activities first, compare them with the baseline at the same data date, and only then read the overall figure. The gap between the two is usually where the real story sits.</p></details></div>
+      <div class="note-card"><span class="n">4</span><details><summary><h3 data-i18n="n4">Five AI tasks that save time in project controls — from personal experience.</h3></summary><p data-i18n="n4a">Summarising long documents, drafting report structures, spotting inconsistencies between schedule updates, turning meeting notes into action lists, and translating or reformatting reports between Arabic and English.</p><p data-i18n="n4b">The rule that keeps it safe: AI drafts and checks, the engineer decides. Every number, date and conclusion still gets verified against the source file before it leaves the desk.</p></details></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="alt" id="about">
+  <div class="wrap">
+    <div class="sec-head"><h2 data-i18n="about_h">About</h2></div>
+    <div class="about-grid">
+      <p class="lead" style="margin:0" data-i18n="about">I am Hussam Saber, a Project Control Manager and Planning Manager with more than 22 years in civil engineering, infrastructure, transportation, utilities and industrial construction. My work covers Primavera P6 planning, baseline and progress management, cost control, Earned Value Management, cash-flow forecasting, resource planning, risk management and stakeholder coordination — leading project-controls teams and reporting to clients, consultants and senior management in Arabic and English.</p>
+      <div class="factbox">
+        <h3 data-i18n="fact_h">Education, tools and languages</h3>
+        <dl>
+          <dt data-i18n="fact_edu_h">Education</dt>
+          <dd data-i18n="fact_edu">B.Sc. in Civil Engineering, Alexandria University, 2004. PMP preparation course.</dd>
+          <dt data-i18n="fact_tools_h">Tools</dt>
+          <dd>Primavera P6 · Microsoft Excel · Candy CCS · AutoCAD 2D</dd>
+          <dt data-i18n="fact_lang_h">Languages</dt>
+          <dd data-i18n="fact_lang">Arabic (native), English (very good professional proficiency).</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 data-i18n="contact_h">Contact</h2>
+      <p data-i18n="contact_intro">For a schedule review, delay analysis or dashboard, email a short description of the project and the files you have. I reply with scope, deliverables and dates.</p>
+    </div>
+    <div class="contact-btns">
+      <a class="btn btn-primary" href="mailto:civilawey@gmail.com"><span data-i18n="c_email">Email Hussam</span>&nbsp;—&nbsp;<span dir="ltr">civilawey@gmail.com</span></a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/husam-saber-pcm/" target="_blank" rel="noopener" data-i18n="c_li">LinkedIn profile</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/company/controlsdesk/" target="_blank" rel="noopener" data-i18n="c_co">ControlsDesk on LinkedIn</a>
+    </div>
+    <p class="based" data-i18n="based">Based in Egypt (Africa/Cairo). Working remotely with teams in Egypt and the Gulf.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-in">
+    <span>ControlsDesk — <span data-i18n="foot_name">Hussam Saber</span></span>
+    <span data-i18n="foot_line">Project Control Manager · Primavera P6 · EVM · Delay Analysis</span>
+  </div>
+</footer>
+
+<script>
+var T = {
+en:{},
+ar:{
+  nav_services:"الخدمات", nav_experience:"الخبرة", nav_proof:"إثبات العمل", nav_notes:"مقالات", nav_about:"من أنا", nav_contact:"تواصل",
+  hero_role:"مدير تحكم بالمشروعات | Primavera P6 والقيمة المكتسبة وتحليل التأخير",
+  hero_name:"حسام صابر",
+  hero_promise:"تخطيط وتحكم بالمشروعات بلغة واضحة، لفرق الإنشاءات والبنية التحتية في مصر والخليج.",
+  hero_email:"راسلني", hero_services:"شاهد الخدمات",
+  gantt_title:"الجدول الأساسي · التقدم · المسار الحرج",
+  g1:"الأساسات", g2:"الهيكل", g3:"أعمال MEP", g4:"التشطيبات",
+  lg_done:"فعلي", lg_crit:"حرج", lg_plan:"مخطط",
+  st1_v:"+22 عاماً", st1_l:"خبرة منذ 2004",
+  st2_v:"4 دول", st2_l:"مصر · ليبيا · عُمان · السعودية",
+  st3_v:"4 قطاعات", st3_l:"بنية تحتية · نقل · مرافق · مبانٍ",
+  st4_v:"عربي / إنجليزي", st4_l:"تقارير بالعربية أو الإنجليزية",
+  intro:"مدير تحكم بالمشروعات بخبرة تتجاوز 22 عاماً منذ 2004 في البنية التحتية والنقل والمرافق والمباني في مصر وليبيا وعُمان والسعودية. أبني جداول Primavera P6 وأحدّثها، وأقيس التقدم والتكلفة بالقيمة المكتسبة، وأحلّل التأخيرات، وأكتب تقارير إدارة تجيب عن السؤال المطروح فعلاً — عن بُعد، بمواعيد متفق عليها، بالعربية أو الإنجليزية.",
+  do1_t:"التخطيط والجدولة", do1:"جداول أساسية وتحديثات تقدم وانضباط تاريخ البيانات في Primavera P6.",
+  do2_t:"التكلفة والقيمة المكتسبة", do2:"ميزانيات ومؤشرا SPI/CPI وتوقع حتى الإتمام وتوقع تدفق نقدي.",
+  do3_t:"تحليل التأخير", do3:"منطق الأثر الزمني والتزامن، ودعم فني لمستندات تمديد المدة.",
+  do4_t:"التقارير ولوحات المتابعة", do4:"لوحات تقدم وتقارير شهرية تُظهر حالة المشروع في دقيقة.",
+  svc_h:"الخدمات",
+  svc_intro:"كل الخدمات تُسلَّم عن بُعد. ترسل ملفات الجدول والمستندات، وأعيد التحليل والملفات المحدّثة وشرحاً قصيراً. الأتعاب ثابتة بعد الاتفاق على النطاق: أرسل وصفاً مختصراً وأرد بالنطاق والتسليمات والمواعيد.",
+  s1_t:"إعداد أو تحديث جدول Primavera P6",
+  s1:"بناء جدول أساسي كامل أو تحديث جدول قائم: تاريخ البيانات ونسب الإنجاز والمسار الحرج وتقرير مقارنة بين المخطط والفعلي.",
+  deliv_h:"التسليم", deliv_h2:"التسليم", deliv_h3:"التسليم",
+  s1_d:"ملفا XER وPDF وتقرير مقارنة وجلسة شرح 30 دقيقة وجولة تعديل واحدة ضمن النطاق المتفق عليه.",
+  s1_dur:"عادةً 5–10 أيام عمل",
+  s2_t:"تحليل تأخير ودعم مستندات EOT",
+  s2:"تحليل زمني لأحداث التأخير وربطها بالأنشطة المتأثرة، مع فترة التمديد المدعومة فنياً ومسودة دعم جاهزة للتقديم. تُحدَّد المنهجية قبل البدء حسب المستندات المتاحة. هذا دعم فني وليس رأياً قانونياً، وقبول المطالبة قرار الجهة التعاقدية.",
+  s2_d:"تقرير التحليل وجدول معدّل ومسودة EOT وجولة تعديل واحدة ضمن النطاق المتفق عليه، ويشترط توفير الجداول المعتمدة والتحديثات والسجلات المؤيدة.",
+  s2_dur:"عادةً 7–14 يوم عمل",
+  s3_t:"لوحة متابعة وتقارير تحكم",
+  s3:"لوحة متابعة تقرأ ملفات XER وتُظهر مؤشري SPI/CPI ومؤشرات التقدم والتكلفة وفحوص صحة الجدول DCMA، مع تقرير أسبوعي جاهز للإدارة.",
+  s3_d:"ملف Excel أو Power BI وقالب تقرير وجلسة تسليم وشرح وجولة تعديل واحدة ضمن النطاق المتفق عليه.",
+  s3_dur:"عادةً 4–7 أيام عمل",
+  svc_note:"لا يشمل النطاق زيارات الموقع أو الاجتماعات الحضورية أو ترجمة المستندات الكبيرة، وتُسعَّر منفصلة عند الحاجة. تُتفق مواعيد التسليم بأيام العمل قبل بدء العمل، وتتوقف المدد أعلاه على عدد الأنشطة وأحداث التأخير والمؤشرات ومصادر البيانات.",
+  exp_h:"الخبرة",
+  exp_intro:"أكثر من عقدين في التخطيط والتحكم بالمشروعات، من هندسة الموقع إلى قيادة فرق التحكم ورفع التقارير للعملاء والاستشاريين والإدارة العليا.",
+  proof_h:"إثبات العمل",
+  proof_intro:"أدوات بنيتها واختبرتها بنفسي. يمكن مشاركة عينات عند الطلب بعد حذف بيانات المشروعات.",
+  p1_big:"36 تاباً", p1_t:"لوحة تحكم لمشروعات Primavera P6",
+  p1:"لوحة تحكم تقرأ ملفات XER وتُظهر صحة الجدول وفحوص DCMA ومؤشري SPI/CPI عبر ستة وثلاثين تاباً.",
+  p1_tag:"صحة الجدول", p1_m1:"المسار الحرج", p1_m2:"صحة السماحيات",
+  p2_big:"36 منتجاً", p2_t:"مكتبة منتجات Excel عربية",
+  p2:"مكتبة من 36 منتج Excel عربياً مستقلاً لإدارة المشروعات والإنشاءات والمخاطر والتكلفة والتقارير، يقود كلاً منها مدخل مركزي واحد فتتحدث كل العروض معاً.",
+  p2_tag1:"عربي RTL", p2_tag2:"مدخل مركزي واحد", p2_tag3:"ملفات مستقلة",
+  notes_h:"مقالات",
+  notes_intro:"ملاحظات عملية قصيرة عن الجداول والتكلفة والتأخير: الأجزاء التي تغيّر قراراً في المشروع، لا الأجزاء التي تملأ تقريراً فقط.",
+  n1:"جدول P6 من غير منطق علاقات سليم مجرد رسمة ملوّنة.",
+  n2:"أربعة أسئلة قبل كتابة أي مطالبة.",
+  n3:"لما نسبة الإنجاز في التقرير لا تطابق الموقع: قياس التقدم على الأنشطة الحرجة أولاً.",
+  n4:"خمس مهام يختصرها الذكاء الاصطناعي في التحكم بالمشروعات، من تجربة شخصية.",
+  n1a:"التواريخ وحدها لا تصنع جدولاً زمنياً. إذا ثُبّتت الأنشطة بقيود أو علاقات بداية-لبداية بدل منطق نهاية-لبداية حقيقي، يتوقف المسار الحرج عن الإجابة عن السؤال الأهم: ما الذي يحرّك تاريخ الإتمام؟",
+  n1b:"قبل اعتماد أي تحديث أفحص النهايات المفتوحة والمُهل المبالغ فيها والقيود الصلبة والتقدم خارج التسلسل. أصلح المنطق أولاً، وبعدها فقط يصبح للسماحية والانحراف وخيارات الاسترداد معنى.",
+  n2a:"ما الذي حدث بالضبط ومتى؟ وأي بند تعاقدي ومتطلب إخطار ينطبق؟ وهل أخّر الحدث المسار الحرج أم استهلك سماحية فقط؟ وما السجلات المعاصرة التي تثبت ذلك؟",
+  n2b:"إذا غابت إجابة أي سؤال، فالمطالبة ليست جاهزة للكتابة. جمع السجلات وفحص التزامن وإظهار جهود التخفيف أولاً ينتج مستنداً أقصر وأقوى من صفحات السرد.",
+  n3a:"نسبة إنجاز عامة مطمئنة قد تخفي مساراً حرجاً متوقفاً. الأعمال السهلة غير الحرجة ترفع المتوسط بينما الأنشطة التي تتحكم في الإتمام واقفة.",
+  n3b:"لذلك أقيس الأنشطة الحرجة وشبه الحرجة أولاً وأقارنها بالجدول الأساسي عند تاريخ البيانات نفسه، ثم أقرأ الرقم العام. الفجوة بين الرقمين هي غالباً مكان القصة الحقيقية.",
+  n4a:"تلخيص المستندات الطويلة، وصياغة هياكل التقارير، ورصد التناقضات بين تحديثات الجدول، وتحويل ملاحظات الاجتماعات إلى قوائم إجراءات، وترجمة التقارير أو إعادة تنسيقها بين العربية والإنجليزية.",
+  n4b:"القاعدة التي تحفظ السلامة: الذكاء الاصطناعي يصيغ ويفحص، والمهندس يقرر. كل رقم وتاريخ واستنتاج يظل يُتحقق منه مقابل الملف المصدر قبل أن يغادر المكتب.",
+  illus1:"رسم توضيحي — بلا بيانات مشروع", illus2:"رسم توضيحي — بلا بيانات مشروع",
+  about_h:"من أنا",
+  about:"أنا حسام صابر، مدير تحكم بالمشروعات ومدير تخطيط بخبرة تتجاوز 22 عاماً في الهندسة المدنية والبنية التحتية والنقل والمرافق والإنشاءات الصناعية. يشمل عملي التخطيط بـPrimavera P6 وإدارة الجداول الأساسية والتقدم وضبط التكلفة والقيمة المكتسبة وتوقع التدفق النقدي وتخطيط الموارد وإدارة المخاطر وتنسيق أصحاب المصلحة، مع قيادة فرق التحكم بالمشروعات ورفع التقارير للعملاء والاستشاريين والإدارة العليا بالعربية والإنجليزية.",
+  fact_h:"التعليم والأدوات واللغات",
+  fact_edu_h:"التعليم", fact_edu:"بكالوريوس هندسة مدنية، جامعة الإسكندرية، 2004. دورة إعداد لشهادة PMP.",
+  fact_tools_h:"الأدوات", fact_lang_h:"اللغات",
+  fact_lang:"العربية لغة أم، والإنجليزية بمستوى مهني جيد جداً.",
+  contact_h:"تواصل",
+  contact_intro:"لمراجعة جدول أو تحليل تأخير أو لوحة متابعة، أرسل بالإيميل وصفاً مختصراً للمشروع والملفات المتاحة، وأرد بالنطاق والتسليمات والمواعيد.",
+  c_email:"راسل حسام", c_li:"الملف الشخصي على LinkedIn", c_co:"ControlsDesk على LinkedIn",
+  based:"مقيم في مصر (توقيت القاهرة)، وأعمل عن بُعد مع فرق في مصر والخليج.",
+  foot_name:"حسام صابر",
+  foot_line:"مدير تحكم بالمشروعات · Primavera P6 · القيمة المكتسبة · تحليل التأخير"
+}};
+
+var TIMELINE = {
+en:[
+ ["2025–present","Project Control Manager — large multi-zone residential development, Egypt","Leading planning and project-controls teams; P6 baseline and integrated progress schedules; progress, quantity, KPI and earned-value reporting; BOQ, shop-drawing and procurement tracking systems."],
+ ["2023–2025","Planning Manager — port development with GIS substation and wastewater treatment plant, Alexandria, Egypt","P6 baselines and progress schedules, variance analysis, cash-flow and cost forecasting."],
+ ["2021–2022","Planning Manager — 6th of October City Monorail, Egypt","Baseline schedule, critical-path monitoring, delay analysis and stakeholder reporting."],
+ ["2019–2021","Planning Manager / Senior Interface Engineer — Cairo Metro Line 3 Phase 4B, Egypt","Interface coordination across metro packages and integrated P6 schedules."],
+ ["2017–2019","Planning Manager — Alamein New City, Egypt","CPM/P6 schedules, progress tracking and variance reporting."],
+ ["2016–2017","Planning Manager (client-approved Key Person) — A'Seeb wastewater project, Oman","Baseline schedules, resource plans, cash-flow forecasts and risk planning."],
+ ["2015–2016","Planning Manager — Rod El Farag Bridge and Damanhur silos, Egypt","CPM schedules, resources, budgets and weekly/monthly reporting."],
+ ["2013–2015","Senior Planning Engineer — sewerage network and pump stations, Tobruk, Libya","Schedule updates, delay mitigation and performance reporting."],
+ ["2009–2013","Planning, technical-office and site-engineering roles — building and industrial projects, Egypt","Schedules, budgets, cost control, variations and claims documentation."],
+ ["2007–2009","Site Manager — highway project, Riyadh, Saudi Arabia",""],
+ ["2004–2007","Planning, technical-office and site-engineering roles — building and industrial projects, Egypt","Schedules, budgets, cost control, variations and claims documentation."]
+],
+ar:[
+ ["2025–الآن","مدير تحكم بالمشروعات — تطوير سكني كبير متعدد المناطق، مصر","قيادة فرق التخطيط والتحكم، جداول P6 أساسية ومتكاملة للتقدم، تقارير تقدم وكميات ومؤشرات وقيمة مكتسبة، وأنظمة تتبع كميات ومخططات تنفيذية ومشتريات."],
+ ["2023–2025","مدير تخطيط — تطوير ميناء بمحطة محولات GIS ومحطة معالجة صرف، الإسكندرية، مصر","جداول P6 أساسية وتقدم، تحليل انحرافات، وتوقع تدفق نقدي وتكلفة."],
+ ["2021–2022","مدير تخطيط — مونوريل مدينة 6 أكتوبر، مصر","جدول أساسي ومتابعة مسار حرج وتحليل تأخير وتقارير أصحاب مصلحة."],
+ ["2019–2021","مدير تخطيط ومهندس واجهات أول — مترو القاهرة الخط الثالث مرحلة 4B، مصر","تنسيق واجهات بين حزم المترو وجداول P6 متكاملة."],
+ ["2017–2019","مدير تخطيط — مدينة العلمين الجديدة، مصر","جداول CPM وP6 وتتبع تقدم وتقارير انحرافات."],
+ ["2016–2017","مدير تخطيط (شخص رئيسي معتمد من العميل) — مشروع صرف السيب، عُمان","جداول أساسية وخطط موارد وتوقع تدفق نقدي وتخطيط مخاطر."],
+ ["2015–2016","مدير تخطيط — كوبري روض الفرج وصوامع دمنهور، مصر","جداول CPM وموارد وميزانيات وتقارير أسبوعية وشهرية."],
+ ["2013–2015","مهندس تخطيط أول — شبكة صرف ومحطتا رفع، طبرق، ليبيا","تحديثات جداول وتخفيف تأخير وتقارير أداء."],
+ ["2009–2013","أدوار تخطيط ومكتب فني وهندسة موقع — مشروعات مبانٍ وصناعية، مصر","الجداول والميزانيات وضبط التكلفة والمستندات الخاصة بالتعديلات والمطالبات."],
+ ["2007–2009","مدير موقع — مشروع طريق سريع، الرياض، السعودية",""],
+ ["2004–2007","أدوار تخطيط ومكتب فني وهندسة موقع — مشروعات مبانٍ وصناعية، مصر","الجداول والميزانيات وضبط التكلفة والمستندات الخاصة بالتعديلات والمطالبات."]
+]};
+
+var originals = {};
+document.querySelectorAll("[data-i18n]").forEach(function(el){
+  originals[el.getAttribute("data-i18n")] = el.textContent;
+});
+
+function renderTimeline(lang){
+  var ol = document.getElementById("timeline");
+  ol.innerHTML = "";
+  TIMELINE[lang].forEach(function(item){
+    var li = document.createElement("li");
+    var when = document.createElement("div"); when.className = "when"; when.textContent = item[0];
+    var what = document.createElement("div"); what.className = "what";
+    var h = document.createElement("h3"); h.textContent = item[1]; what.appendChild(h);
+    if(item[2]){ var p = document.createElement("p"); p.textContent = item[2]; what.appendChild(p); }
+    li.appendChild(when); li.appendChild(what); ol.appendChild(li);
+  });
+}
+
+var lang = "en";
+function setLang(next){
+  lang = next;
+  var isAr = lang === "ar";
+  document.documentElement.lang = lang;
+  document.documentElement.dir = isAr ? "rtl" : "ltr";
+  document.querySelectorAll("[data-i18n]").forEach(function(el){
+    var key = el.getAttribute("data-i18n");
+    el.textContent = isAr && T.ar[key] ? T.ar[key] : originals[key];
+  });
+  document.getElementById("langToggle").textContent = isAr ? "English" : "العربية";
+  document.title = isAr ? "ControlsDesk — حسام صابر" : "ControlsDesk — Hussam Saber";
+  renderTimeline(lang);
+}
+document.getElementById("langToggle").addEventListener("click", function(){
+  setLang(lang === "en" ? "ar" : "en");
+});
+renderTimeline("en");
+</script>
+</body>
+</html>
